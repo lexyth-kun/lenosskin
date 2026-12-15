@@ -1,0 +1,33 @@
+# Cloudflare Pages headers for lenosskin.biz.id
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# HTML always revalidates so a new promo month shows up immediately
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Vite output: content-hashed JS, CSS and fonts never change under the same name
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Client photos and product cutouts (.webp) keep stable names, so cache for 30 days
+# and let the edge refresh them in the background after an update
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/og-image.jpg
+  Cache-Control: public, max-age=604800
+
+/robots.txt
+  Cache-Control: public, max-age=86400
+/sitemap.xml
+  Cache-Control: public, max-age=86400
+  Content-Type: application/xml; charset=utf-8

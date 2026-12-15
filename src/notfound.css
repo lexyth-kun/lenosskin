@@ -1,0 +1,32 @@
+/* 404: same white, silver, champagne-gold system as the microsite; the ripple repeats the serum-drop motif */
+:root { --silver: #c0c5ce; --gold: #c8a96a; --gold-hover: #d5b97f; --ink: #1c1b19; --ink-2: #44464c; }
+* { box-sizing: border-box; }
+body.nf { margin: 0; min-height: 100vh; background: #fff; color: var(--ink); font: 400 1rem/1.6 'Plus Jakarta Sans Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a, button { cursor: pointer; }
+:focus-visible { outline: 2px solid #6b5222; outline-offset: 3px; border-radius: 6px; }
+.nf__main { position: relative; min-height: 100vh; display: grid; place-content: center; justify-items: center; text-align: center; padding: 48px 20px; overflow: hidden; }
+.nf__pool { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 0; }
+.nf__pool span {
+  position: absolute; left: 0; top: 0; width: 120px; height: 40px; margin: -20px 0 0 -60px; border-radius: 50%;
+  border: 1px solid rgba(192, 197, 206, 0.8); animation: ring 6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+.nf__pool span:nth-child(2) { animation-delay: 1.5s; }
+.nf__pool span:nth-child(3) { animation-delay: 3s; }
+.nf__pool span:nth-child(4) { animation-delay: 4.5s; }
+.nf__drop { position: absolute; left: -7px; top: -240px; width: 14px; height: 18px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(circle at 35% 35%, #fff4d6, var(--gold) 60%, #a8833f); animation: drop 6s cubic-bezier(0.55, 0, 1, 0.45) infinite; }
+@keyframes ring { 0% { transform: scale(0.2); opacity: 0; } 12% { opacity: 1; } 100% { transform: scale(9); opacity: 0; } }
+@keyframes drop { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 22% { transform: translateY(240px); opacity: 1; } 23%, 100% { transform: translateY(240px); opacity: 0; } }
+.nf__logo, .nf__code, h1, .nf__lede, .nf__actions { position: relative; z-index: 1; }
+.nf__logo { display: block; border-radius: 12px; }
+.nf__logo img { width: 96px; height: 96px; object-fit: contain; }
+.nf__code { margin: 18px 0 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-style: italic; font-size: 1.4rem; color: var(--ink-2); }
+h1 { margin: 6px 0 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 500; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 0.95; }
+h1 em { display: block; font-style: italic; font-weight: 400; color: var(--ink-2); }
+.nf__lede { max-width: 44ch; margin: 20px auto 0; color: var(--ink-2); background: rgba(255, 255, 255, 0.85); }
+.nf__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+.nf__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.9375rem; border: 1px solid transparent; color: var(--ink); transition: background-color 0.2s, border-color 0.2s; }
+.nf__btn--gold { background: var(--gold); }
+.nf__btn--gold:hover { background: var(--gold-hover); }
+.nf__btn--line { border-color: var(--silver); background: #fff; }
+.nf__btn--line:hover { border-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .nf__pool span, .nf__drop { animation: none; opacity: 0; } }
