@@ -3,6 +3,14 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "homepage": "https://lenosskin.biz.id",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lexyth-kun/lenosskin.git"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "dev": "vite --port 4181 --strictPort",
     "build": "vite build",
