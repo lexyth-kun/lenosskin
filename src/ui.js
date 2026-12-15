@@ -2,6 +2,7 @@ import {
   CLINIC, TREATMENTS, PRODUCTS, CATEGORIES, CAT_LABEL, PHOTOS,
   monthNameJakarta, waLink, waTreatment, waProduct, waGeneral,
 } from './content.js';
+import { enhanceSelect } from './select.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -225,6 +226,9 @@ function initReserve() {
       if (el.value.trim()) { el.removeAttribute('aria-invalid'); err.hidden = true; }
     });
   });
+  // Dropdown kustom dipasang SETELAH <optgroup> dimasukkan; <select> asli tetap dipakai FormData & validasi.
+  enhanceSelect(select, { theme: 'clinic' });
+  enhanceSelect($('#r-time', form), { theme: 'clinic' });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();

@@ -5,8 +5,8 @@
 
 export const CLINIC = {
   name: 'Lenos Skin Clinic',
-  waNumber: '6281977722033',
-  waDisplay: '+62 819 7772 2033',
+  waNumber: '27748304118',
+  waDisplay: 'Hubungi Admin',
   address: 'Ruko CBD Extention Palm Paradise, Blok C1 No. 5, Pegadungan, Kalideres, Jakarta Barat 11830',
   addressShort: 'Kalideres, Jakarta Barat',
   hours: { open: 9, close: 18, label: 'Buka setiap hari, 09.00–18.00 WIB' },
