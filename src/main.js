@@ -7,6 +7,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initUI } from './ui.js';
+import { initGallery } from './gallery.js';
 import { S, ACT_STOPS, actFromProgress, buildStory } from './story.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -38,6 +39,8 @@ if (!reduced) {
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
+
+initGallery(lenis);
 
 // ---------- story ----------
 const story = $('[data-story]');
@@ -98,7 +101,7 @@ document.addEventListener('click', (e) => {
 });
 
 // nav highlight for page sections
-['treatment', 'dokter', 'lokasi'].forEach((id) => {
+['treatment', 'dokter', 'galeri', 'lokasi'].forEach((id) => {
   const el = document.getElementById(id);
   ScrollTrigger.create({
     trigger: el,
@@ -110,14 +113,16 @@ document.addEventListener('click', (e) => {
   });
 });
 
-// floating WhatsApp button: after the story, hidden while the form is on screen
+// Keep the floating link clear of the gallery controls and reservation form.
 const waFloat = $('[data-wa-float]');
 let pastStory = false;
 let formVisible = false;
-const syncFloat = () => waFloat.classList.toggle('is-shown', pastStory && !formVisible);
+let galleryVisible = false;
+const syncFloat = () => waFloat.classList.toggle('is-shown', pastStory && !formVisible && !galleryVisible);
 // active from the end of the story to the end of the page (the default end would switch it off one screen later)
 ScrollTrigger.create({ trigger: story, start: 'bottom 85%', end: 'max', onToggle: (s) => { pastStory = s.isActive; syncFloat(); } });
 ScrollTrigger.create({ trigger: '#reservasi', start: 'top 85%', end: 'bottom top', onToggle: (s) => { formVisible = s.isActive; syncFloat(); } });
+ScrollTrigger.create({ trigger: '#galeri', start: 'top bottom', end: 'bottom top', onToggle: (s) => { galleryVisible = s.isActive; syncFloat(); } });
 
 // ---------- motion pause ----------
 const motionButtons = $$('[data-motion-toggle]');
